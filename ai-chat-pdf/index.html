@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Chat → PDF</title>
+  <meta name="description" content="Create a clean PDF from a public AI chat share link.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Conversation export tool</p>
+        <h1>AI Chat → PDF</h1>
+        <p class="lede">Paste a public share link from ChatGPT, Claude, Gemini, Microsoft Copilot, or Perplexity. The converter scans the shared conversation and returns a clean PDF.</p>
+      </div>
+      <div class="privacy">No account required<br><strong>No transcript storage</strong></div>
+    </header>
+
+    <section class="card">
+      <form id="converterForm" novalidate>
+        <label for="shareUrl">Public AI conversation share link</label>
+        <input id="shareUrl" name="shareUrl" type="url" required autocomplete="off" spellcheck="false" placeholder="https://chatgpt.com/share/…">
+        <p id="providerHint" class="hint">Supported: ChatGPT · Claude · Gemini · Copilot · Perplexity</p>
+
+        <div class="grid">
+          <div>
+            <label for="student">Student name <span class="optional">optional</span></label>
+            <input id="student" name="student" type="text" maxlength="120" autocomplete="name" placeholder="Jane Smith">
+          </div>
+          <div>
+            <label for="assignment">Assignment <span class="optional">optional</span></label>
+            <input id="assignment" name="assignment" type="text" maxlength="160" placeholder="Week 4 Digital Aristotle">
+          </div>
+        </div>
+
+        <button id="convertButton" class="primary" type="submit">Create PDF</button>
+      </form>
+
+      <div id="status" class="status neutral" role="status" aria-live="polite">
+        Ready. Paste a public share link above.
+      </div>
+      <div id="details" class="details" hidden></div>
+    </section>
+
+    <section class="info-grid">
+      <article>
+        <h2>Before you share</h2>
+        <p>Finish the conversation first, then create or update the provider's public share link. A share link may represent a snapshot rather than your current private chat.</p>
+      </article>
+      <article>
+        <h2>Privacy</h2>
+        <p>The converter does not use a database. The public share page is processed only long enough to create the PDF, then the temporary browser session is discarded.</p>
+      </article>
+    </section>
+
+    <section class="fineprint">
+      <p>Images, uploaded files, hidden system content, reasoning records, and alternate conversation branches may not appear in the PDF. Do not use private or sensitive conversations with a public share link.</p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
