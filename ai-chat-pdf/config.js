@@ -1,5 +1,4 @@
-// Replace this after deploying the backend to Render.
-// Do not add a trailing slash.
+// Public backend service used by the converter.
 window.AI_CHAT_PDF_CONFIG = {
-  backendUrl: 'https://YOUR-RENDER-SERVICE.onrender.com'
+  backendUrl: 'https://ai-chat-pdf-backend.onrender.com'
 };
