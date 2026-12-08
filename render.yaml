@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-chat-pdf-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://jdkautz4.github.io
+      - key: MAX_QUEUE
+        value: "8"
+      - key: BROWSER_RESTART_EVERY
+        value: "8"
+
